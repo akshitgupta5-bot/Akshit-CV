@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akshit Gupta — Content Strategist · IP Builder</title>
+<meta name="description" content="Akshit Gupta — Lead Content Strategist at AEOS Labs. Building India's most-watched creator IPs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #0A0A0A;
+    --bg-2:      #0E0E0E;
+    --bg-3:      #141414;
+    --bg-elev:   rgba(255,255,255,0.025);
+    --ink:       #F5F5F4;
+    --ink-2:     rgba(245,245,244,0.86);
+    --ink-3:     rgba(245,245,244,0.62);
+    --muted:     rgba(245,245,244,0.42);
+    --line:      rgba(255,255,255,0.08);
+    --line-2:    rgba(255,255,255,0.14);
+    --line-3:    rgba(255,255,255,0.22);
+    --lime:      #C6F567;
+    --lime-soft: rgba(198,245,103,0.16);
+    --violet:    #B49EFF;
+    --violet-soft: rgba(180,158,255,0.16);
+    --amber:     #FFB85C;
+
+    --sans: 'Geist', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+    --t-2xs:    10.5px;
+    --t-xs:     12px;
+    --t-sm:     13.5px;
+    --t-base:   15px;
+    --t-md:     17px;
+    --t-lg:     20px;
+    --t-xl:     24px;
+    --t-2xl:    32px;
+    --t-3xl:    clamp(40px, 5.6vw, 72px);
+    --t-display: clamp(64px, 11vw, 168px);
+
+    --pad:      clamp(20px, 3.6vw, 56px);
+    --section:  clamp(72px, 9vw, 128px);
+    --radius:   28px;
+    --radius-sm: 14px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  ::selection{background:var(--lime);color:var(--bg)}
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: var(--t-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "ss03", "cv11";
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* atmospheric glow — fixed background depth */
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(900px 600px at 88% -8%, rgba(198,245,103,0.06), transparent 60%),
+      radial-gradient(700px 500px at -5% 92%, rgba(180,158,255,0.07), transparent 60%);
+  }
+  /* subtle dot grid */
+  body::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.025) 1px, transparent 0);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 100% 70% at 50% 30%, black 0%, transparent 90%);
+    -webkit-mask-image: radial-gradient(ellipse 100% 70% at 50% 30%, black 0%, transparent 90%);
+  }
+
+  /* tabular numerics globally for data */
+  .mono, time, .num, .stat-num, .when, .topnav .ts, .pct {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "ss01" 1;
+  }
+
+  /* ─── progress bar ─── */
+  .progress{
+    position: fixed; top: 0; left: 0;
+    height: 1.5px; width: 0;
+    background: var(--lime);
+    z-index: 100;
+    transition: width 90ms linear;
+    box-shadow: 0 0 12px rgba(198,245,103,0.45);
+  }
+
+  /* ─── topnav ─── */
+  .topnav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,10,10,0.72);
+    backdrop-filter: saturate(140%) blur(16px);
+    -webkit-backdrop-filter: saturate(140%) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav-inner{
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px var(--pad);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+  }
+  .wordmark{
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .wordmark .mark{
+    width: 22px; height: 22px;
+    border: 1px solid var(--line-2);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+    color: var(--lime);
+  }
+  .topnav nav{
+    display: flex;
+    gap: clamp(20px, 2.6vw, 36px);
+    justify-content: center;
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+  }
+  .topnav nav a{
+    color: var(--ink-3);
+    text-decoration: none;
+    position: relative;
+    padding: 4px 0;
+    transition: color .25s ease;
+  }
+  .topnav nav a::after{
+    content:"";
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 1px; width: 0;
+    background: var(--lime);
+    transition: width .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .topnav nav a:hover{ color: var(--ink) }
+  .topnav nav a:hover::after,
+  .topnav nav a.is-active::after{ width: 100% }
+  .topnav nav a.is-active{ color: var(--ink) }
+
+  .availability{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: var(--bg-elev);
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: var(--ink-2);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .availability .dot{
+    position: relative;
+    width: 7px; height: 7px;
+    border-radius: 999px;
+    background: var(--lime);
+    box-shadow: 0 0 12px rgba(198,245,103,0.7);
+  }
+  .availability .dot::after{
+    content:"";
+    position: absolute; inset: -3px;
+    border-radius: 999px;
+    background: var(--lime);
+    opacity: 0.4;
+    animation: ping 2s cubic-bezier(0,0,0.2,1) infinite;
+  }
+  @keyframes ping{
+    0%{ transform: scale(0.8); opacity: 0.5 }
+    80%, 100%{ transform: scale(2.4); opacity: 0 }
+  }
+
+  /* ─── shell ─── */
+  .shell{
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  /* ─── hero ─── */
+  .hero{
+    padding: clamp(56px, 8vw, 96px) 0 clamp(48px, 7vw, 80px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(36px, 5vw, 64px);
+    align-items: start;
+  }
+  .eyebrow{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--ink-3);
+    margin-bottom: 32px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 24px; height: 1px;
+    background: var(--lime);
+  }
+  h1.name{
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: var(--t-display);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+  h1.name .stroke{
+    -webkit-text-stroke: 1.5px var(--ink);
+    color: transparent;
+    font-weight: 700;
+    transition: color .4s ease;
+  }
+  h1.name:hover .stroke{ color: var(--ink) }
+
+  .tagline{
+    margin-top: 36px;
+    font-family: var(--sans);
+    font-size: clamp(22px, 2.8vw, 36px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    max-width: 640px;
+  }
+  .tagline .lime{ color: var(--lime) }
+  .tagline .violet{ color: var(--violet) }
+
+  .lede{
+    margin-top: 28px;
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.6;
+    color: var(--ink-3);
+    max-width: 580px;
+  }
+  .lede em{
+    font-style: normal;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* hero side panel */
+  .panel{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(24px, 2.6vw, 32px);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.005));
+    backdrop-filter: blur(6px);
+    position: relative;
+    overflow: hidden;
+  }
+  .panel::before{
+    content:"";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px 200px at 100% 0%, rgba(198,245,103,0.07), transparent 60%);
+    pointer-events: none;
+  }
+  .panel .panel-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .panel-label{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: var(--ink-3);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .panel-count{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: var(--muted);
+  }
+
+  .brand-pills{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: rgba(255,255,255,0.025);
+    font-size: var(--t-sm);
+    color: var(--ink-2);
+    transition: all .25s cubic-bezier(.2,.7,.2,1);
+    cursor: default;
+  }
+  .pill::before{
+    content:"";
+    width: 4px; height: 4px;
+    border-radius: 999px;
+    background: var(--ink-3);
+    transition: all .25s ease;
+  }
+  .pill:hover{
+    border-color: var(--lime);
+    color: var(--ink);
+    background: var(--lime-soft);
+    transform: translateY(-1px);
+  }
+  .pill:hover::before{
+    background: var(--lime);
+    box-shadow: 0 0 8px var(--lime);
+  }
+  .pill.violet:hover{
+    border-color: var(--violet);
+    background: var(--violet-soft);
+  }
+  .pill.violet:hover::before{
+    background: var(--violet);
+    box-shadow: 0 0 8px var(--violet);
+  }
+
+  .panel-foot{
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: var(--t-sm);
+    line-height: 1.6;
+  }
+  .panel-foot strong{
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ─── stats ─── */
+  .stats{
+    padding: clamp(48px, 6vw, 72px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .stats-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stat{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(20px, 2.2vw, 28px);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.0));
+    position: relative;
+    overflow: hidden;
+    transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .25s ease;
+  }
+  .stat::before{
+    content:"";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-2), transparent);
+  }
+  .stat:hover{
+    transform: translateY(-3px);
+    border-color: var(--line-2);
+  }
+  .stat .stat-num{
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(36px, 4.2vw, 56px);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat .stat-num .accent{ color: var(--lime) }
+  .stat:nth-child(2) .stat-num .accent{ color: var(--lime) }
+  .stat:nth-child(3) .stat-num .accent{ color: var(--violet) }
+  .stat:nth-child(4) .stat-num .accent{ color: var(--violet) }
+  .stat .stat-label{
+    margin-top: 14px;
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+  .stat .stat-tag{
+    position: absolute;
+    top: 16px; right: 16px;
+    font-family: var(--mono);
+    font-size: var(--t-2xs);
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── section heads ─── */
+  .section{
+    padding: var(--section) 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 80px;
+  }
+  .section:last-of-type{ border-bottom: none }
+
+  .section-head{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+    margin-bottom: clamp(40px, 5vw, 64px);
+  }
+  .section-eyebrow{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--ink-3);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-eyebrow::before{
+    content:"";
+    width: 24px; height: 1px;
+    background: var(--lime);
+  }
+  h2.section-title{
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: var(--t-3xl);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  h2.section-title em{
+    font-style: normal;
+    color: var(--lime);
+  }
+  .section-side{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    padding-bottom: 8px;
+  }
+
+  /* ─── experience ─── */
+  .roles{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .role{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(24px, 2.8vw, 36px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.005));
+    position: relative;
+    transition: border-color .3s ease, background .3s ease;
+  }
+  .role::before{
+    content:"";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-2), transparent);
+  }
+  .role:hover{
+    border-color: var(--line-2);
+  }
+  .role.is-current{
+    background:
+      linear-gradient(180deg, rgba(198,245,103,0.05), rgba(198,245,103,0.0));
+    border-color: rgba(198,245,103,0.20);
+  }
+  .role.is-current::before{
+    background: linear-gradient(90deg, transparent, var(--lime), transparent);
+    opacity: 0.5;
+  }
+  .role-head{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 28px;
+    align-items: start;
+  }
+  .role-meta{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .role-company{
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .badge-current{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lime);
+    padding: 4px 10px;
+    border: 1px solid rgba(198,245,103,0.3);
+    border-radius: 999px;
+    background: var(--lime-soft);
+  }
+  .badge-current::before{
+    content:"";
+    width: 5px; height: 5px;
+    border-radius: 999px;
+    background: var(--lime);
+    box-shadow: 0 0 8px var(--lime);
+  }
+  .role-title{
+    font-size: var(--t-md);
+    color: var(--ink-3);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .role-when{
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    padding-top: 8px;
+    white-space: nowrap;
+  }
+  .role-when .place{ color: var(--muted) }
+  .role-points{
+    list-style: none;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .role-points li{
+    position: relative;
+    padding-left: 22px;
+    font-size: var(--t-base);
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .role-points li::before{
+    content:"";
+    position: absolute;
+    left: 0; top: 12px;
+    width: 8px; height: 1px;
+    background: var(--lime);
+  }
+  .role.is-current .role-points li::before{ background: var(--lime) }
+  .role-points li strong{
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .role-points li em{
+    font-style: normal;
+    color: var(--lime);
+    font-weight: 500;
+  }
+  .role.is-current .role-points li em{ color: var(--lime) }
+
+  /* previously list */
+  .previously{
+    margin-top: 32px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+  .previously-label{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .previously-list{
+    display: flex;
+    flex-direction: column;
+  }
+  .prev-row{
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+    transition: padding .25s ease;
+  }
+  .prev-row:hover{
+    padding-left: 8px;
+  }
+  .prev-row:last-child{ border-bottom: none }
+  .prev-row .prev-when{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .prev-row .prev-co{
+    font-size: var(--t-md);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .prev-row .prev-co .role-it{
+    color: var(--ink-3);
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  .prev-row .prev-tag{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── snippet section (education / certs) ─── */
+  .twocol{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .col-card{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(24px, 2.8vw, 32px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.005));
+    position: relative;
+  }
+  .col-card::before{
+    content:"";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-2), transparent);
+  }
+  .col-card h3{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .compact-row{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .compact-row:last-child{ border-bottom: none }
+  .compact-row .lead{
+    font-size: var(--t-base);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .compact-row .sub{
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+  .compact-row .meta-r{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .compact-row .meta-r .accent{ color: var(--lime) }
+  .compact-row .meta-r .muted-it{ color: var(--muted); font-style: italic }
+
+  /* ─── footer cta ─── */
+  .cta{
+    padding: clamp(96px, 12vw, 160px) 0 clamp(48px, 6vw, 72px);
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(800px 400px at 50% 0%, rgba(198,245,103,0.04), transparent 70%);
+    position: relative;
+  }
+  .cta-eyebrow{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--ink-3);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cta-eyebrow::before{
+    content:"";
+    width: 24px; height: 1px;
+    background: var(--lime);
+  }
+  .cta-title{
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(40px, 6.4vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    max-width: 1100px;
+  }
+  .cta-title .l1{ color: var(--ink) }
+  .cta-title .l2{ color: var(--lime) }
+  .cta-title .l3{ color: var(--violet) }
+
+  .cta-grid{
+    margin-top: clamp(48px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(40px, 5vw, 56px);
+  }
+  .cta-grid .meta-block .k{
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .cta-grid .meta-block .v{
+    font-size: var(--t-md);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .25s;
+    line-height: 1.4;
+  }
+  a.meta-link{ text-decoration: none }
+  a.meta-link:hover .v{ color: var(--lime) }
+  .cta-cta-row{ display: flex; flex-direction: column; gap: 8px }
+
+  .colophon{
+    max-width: 1280px;
+    margin: clamp(56px, 7vw, 80px) auto 0;
+    padding: 24px var(--pad) 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── reveal ─── */
+  .reveal{
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{ opacity: 1; transform: none }
+
+  /* ─── responsive ─── */
+  @media (max-width: 980px){
+    .topnav nav{ display: none }
+    .topnav-inner{ grid-template-columns: 1fr auto }
+    .hero-grid{ grid-template-columns: 1fr; gap: 36px }
+    .stats-grid{ grid-template-columns: 1fr 1fr }
+    .role-head{ grid-template-columns: 1fr; gap: 14px }
+    .role-when{ text-align: left; padding-top: 0 }
+    .prev-row{ grid-template-columns: 1fr; gap: 4px }
+    .prev-row:hover{ padding-left: 0 }
+    .twocol{ grid-template-columns: 1fr }
+    .cta-grid{ grid-template-columns: 1fr; gap: 28px }
+    .section-head{ grid-template-columns: 1fr; align-items: start }
+    .section-side{ padding-bottom: 0 }
+    .colophon{ flex-direction: column; gap: 12px; align-items: flex-start }
+  }
+
+  /* ─── print ─── */
+  @media print{
+    @page{ size: A4; margin: 14mm }
+    body{ background: #fff !important; color: #111 !important; font-size: 10.5pt }
+    body::before, body::after{ display: none }
+    .topnav, .progress, .availability{ display: none }
+    .reveal{ opacity: 1; transform: none; transition: none }
+    .hero{ padding: 0 0 12pt; border-bottom: 1pt solid #ccc }
+    h1.name, .tagline, .role-company, .cta-title, h2.section-title{ color: #111 !important }
+    h1.name .stroke{ -webkit-text-stroke: 1pt #111; color: transparent !important }
+    .tagline .lime, .cta-title .l2, .stat .stat-num .accent, h2.section-title em{ color: #111 !important }
+    .tagline .violet, .cta-title .l3{ color: #111 !important }
+    .lede, .role-title, .stat .stat-label, .role-points li, .panel-foot, .compact-row .sub{ color: #333 !important }
+    .role-when, .role-when .place, .stat .stat-tag, .compact-row .meta-r, .pill, .role-points li::before, .compact-row .meta-r .accent{ color: #555 !important }
+    .panel, .stat, .role, .col-card{
+      border: 1pt solid #ccc !important;
+      background: #fff !important;
+      box-shadow: none !important;
+    }
+    .panel::before, .stat::before, .role::before, .col-card::before, .role.is-current::before{ display: none }
+    .role.is-current{ background: #fff !important; border-color: #111 !important }
+    .badge-current{ color: #111 !important; border-color: #111 !important; background: #fff !important }
+    .badge-current::before{ background: #111 !important; box-shadow: none !important }
+    .role-points li::before{ background: #111 !important }
+    .pill{ border: 1pt solid #999 !important; background: #fff !important; color: #222 !important }
+    .pill::before{ background: #111 !important }
+    .section{ padding: 18pt 0; page-break-inside: avoid; border-color: #ddd !important }
+    .role{ page-break-inside: avoid }
+    h1.name{ font-size: 48pt; line-height: 0.9 }
+    h2.section-title{ font-size: 24pt }
+    .cta-title{ font-size: 32pt }
+    .stat .stat-num{ font-size: 28pt }
+    .stats-grid{ grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8pt }
+    .twocol{ grid-template-columns: 1fr 1fr; gap: 8pt }
+    .cta-grid{ grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12pt }
+    .role.is-current .role-points li em{ color: #111 !important }
+    .colophon{ color: #777 !important }
+    a{ color: inherit !important; text-decoration: none !important }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <div class="wordmark">
+      <span class="mark">A</span>
+      Akshit Gupta
+    </div>
+    <nav id="nav">
+      <a href="#hero">Intro</a>
+      <a href="#signals">Signals</a>
+      <a href="#experience">Work</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="availability">
+      <span class="dot"></span>
+      <span>Open to founder collabs</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow reveal">Content Strategist · Scriptwriter · IP Builder</div>
+        <h1 class="name reveal">Akshit<br/><span class="stroke">Gupta.</span></h1>
+
+        <p class="tagline reveal">
+          Capturing the signal.<br/>
+          <span class="lime">Shaping the narrative.</span><br/>
+          <span class="violet">For the next creator economy.</span>
+        </p>
+
+        <p class="lede reveal">
+          Building India's most-watched creator IPs — <em>Full Disclosure</em>, <em>Varun Mayya</em>, <em>AevyTV</em> — while running brand integrations for <em>Nothing</em>, <em>Coca-Cola</em>, <em>Zoho</em>, and more. Research-heavy, narrative-led, AI-native.
+        </p>
+      </div>
+
+      <aside class="panel reveal">
+        <div class="panel-head">
+          <div class="panel-label">Selected Operators &amp; Brands</div>
+          <div class="panel-count">N=09</div>
+        </div>
+        <div class="brand-pills">
+          <span class="pill">Full Disclosure</span>
+          <span class="pill">AevyTV</span>
+          <span class="pill">Varun Mayya</span>
+          <span class="pill violet">Nothing</span>
+          <span class="pill violet">Coca-Cola</span>
+          <span class="pill violet">Zoho</span>
+          <span class="pill violet">Indeed</span>
+          <span class="pill violet">Licious</span>
+          <span class="pill violet">Cleartrip</span>
+        </div>
+        <div class="panel-foot">
+          From founder-led narratives to brand-native storytelling, I design content systems that feel premium, perform at scale, and convert <strong>attention into authority</strong>.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SIGNALS / STATS -->
+  <section class="stats" id="signals">
+    <div class="stats-grid">
+      <div class="stat">
+        <span class="stat-tag">01</span>
+        <div class="stat-num"><span class="num" data-count="5">0</span><span class="accent">+</span></div>
+        <div class="stat-label">Years building media systems</div>
+      </div>
+      <div class="stat">
+        <span class="stat-tag">02</span>
+        <div class="stat-num"><span class="num" data-count="200">0</span><span class="accent">K+</span></div>
+        <div class="stat-label">Instagram IP reach</div>
+      </div>
+      <div class="stat">
+        <span class="stat-tag">03</span>
+        <div class="stat-num"><span class="num" data-count="400">0</span><span class="accent">K+</span></div>
+        <div class="stat-label">YouTube audience</div>
+      </div>
+      <div class="stat">
+        <span class="stat-tag">04</span>
+        <div class="stat-num"><span class="num" data-count="40">0</span><span class="accent">%</span></div>
+        <div class="stat-label">Faster production via AI ops</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Work Experience</div>
+        <h2 class="section-title reveal">Built across <em>systems.</em></h2>
+      </div>
+      <div class="section-side">3 highlighted · 3 previously</div>
+    </div>
+
+    <div class="roles">
+
+      <article class="role is-current reveal">
+        <div class="role-head">
+          <div class="role-meta">
+            <h3 class="role-company">
+              AEOS Labs
+              <span class="badge-current">Current Role</span>
+            </h3>
+            <p class="role-title">Lead Content Strategist — Creator IPs &amp; Brand Integrations</p>
+          </div>
+          <div class="role-when">
+            <span>Dec 2025 — Present</span>
+            <span class="place">Bengaluru, IN</span>
+          </div>
+        </div>
+        <ul class="role-points">
+          <li><strong>Owned <em>Full Disclosure</em> end-to-end</strong> — strategy, scripting, research, production architecture, and creator growth.</li>
+          <li>Managed narrative systems across <em>AevyTV</em> + <em>Varun Mayya</em> with high-retention Reels, long-form YouTube, and founder-led content.</li>
+          <li>Led brand storytelling for <em>Nothing</em>, <em>Licious</em>, <em>Coca-Cola</em>, <em>Zoho</em>, <em>Indeed</em>, and <em>Cleartrip</em> across native integrations and branded IPs.</li>
+          <li>Built an <strong>AI Content Intelligence System</strong> using Claude + Apify, reducing turnaround by nearly 40%.</li>
+        </ul>
+      </article>
+
+      <article class="role reveal">
+        <div class="role-head">
+          <div class="role-meta">
+            <h3 class="role-company">BlueKraft Digital Foundation</h3>
+            <p class="role-title">Content Research &amp; Creative Producer</p>
+          </div>
+          <div class="role-when">
+            <span>May 2025 — Dec 2025</span>
+            <span class="place">Remote · India</span>
+          </div>
+        </div>
+        <ul class="role-points">
+          <li>Produced high-trust podcast narratives around governance, policy, and public discourse.</li>
+          <li>Acted as the editorial bridge between research, scripting, and final execution.</li>
+        </ul>
+      </article>
+
+      <article class="role reveal">
+        <div class="role-head">
+          <div class="role-meta">
+            <h3 class="role-company">Tailwind Marketing</h3>
+            <p class="role-title">Scriptwriter &amp; Channel Strategist</p>
+          </div>
+          <div class="role-when">
+            <span>Aug 2023 — Mar 2025</span>
+            <span class="place">Remote · India</span>
+          </div>
+        </div>
+        <ul class="role-points">
+          <li>Created high-performing scripts across finance, defence, geopolitics, and biography niches.</li>
+          <li>Scaled a YouTube channel to <em>15K subscribers</em> in 6 months through strategy + retention-first scripting.</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <div class="previously">
+      <div class="previously-label">Previously</div>
+      <div class="previously-list">
+        <div class="prev-row">
+          <span class="prev-when">Apr 2023 — Aug 2023</span>
+          <div class="prev-co">MBA Chaiwala<span class="role-it">— Content Strategist, Social</span></div>
+          <span class="prev-tag">Founder Voice</span>
+        </div>
+        <div class="prev-row">
+          <span class="prev-when">Jun 2022 — Apr 2023</span>
+          <div class="prev-co">Drishti IAS<span class="role-it">— Content Creator, Strategist &amp; Evaluator</span></div>
+          <span class="prev-tag">Editorial</span>
+        </div>
+        <div class="prev-row">
+          <span class="prev-when">Apr 2020 — Jun 2021</span>
+          <div class="prev-co">Vajiram &amp; Ravi · Shubhra Ranjan IAS<span class="role-it">— Content &amp; Question Paper Specialist</span></div>
+          <span class="prev-tag">Pedagogy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKGROUND -->
+  <section class="section" id="background">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Background</div>
+        <h2 class="section-title reveal">Receipts &amp; <em>résumé.</em></h2>
+      </div>
+      <div class="section-side">Education · Certifications · Recognition</div>
+    </div>
+
+    <div class="twocol">
+      <div class="col-card reveal">
+        <h3>Education</h3>
+        <div class="compact-row">
+          <div>
+            <div class="lead">B.A. (Programme)</div>
+            <div class="sub">Shri Aurobindo College · University of Delhi</div>
+          </div>
+          <div class="meta-r">2017 · <span class="accent">58%</span></div>
+        </div>
+        <div class="compact-row">
+          <div>
+            <div class="lead">M.A. (Discontinued)</div>
+            <div class="sub">Atma Ram Sanatan Dharma College · IGNOU</div>
+          </div>
+          <div class="meta-r">2022 · <span class="muted-it">N/A</span></div>
+        </div>
+        <div class="compact-row">
+          <div>
+            <div class="lead">Class XII · CBSE</div>
+            <div class="sub">N.C. Jindal Public School</div>
+          </div>
+          <div class="meta-r">2014 · <span class="accent">75%</span></div>
+        </div>
+        <div class="compact-row">
+          <div>
+            <div class="lead">Class X · CBSE</div>
+            <div class="sub">N.C. Jindal Public School</div>
+          </div>
+          <div class="meta-r">2012 · <span class="accent">6.0</span></div>
+        </div>
+      </div>
+
+      <div class="col-card reveal">
+        <h3>Certifications &amp; Recognition</h3>
+        <div class="compact-row">
+          <div>
+            <div class="lead">Innovation &amp; Start-up Policy</div>
+            <div class="sub">IIM Bangalore</div>
+          </div>
+          <div class="meta-r">Cert.</div>
+        </div>
+        <div class="compact-row">
+          <div>
+            <div class="lead">Digital Unlocked</div>
+            <div class="sub">Google · Basics of Digital Marketing</div>
+          </div>
+          <div class="meta-r">Cert.</div>
+        </div>
+        <div class="compact-row">
+          <div>
+            <div class="lead">Administration &amp; Public Policy</div>
+            <div class="sub">Calcutta University · SWAYAM</div>
+          </div>
+          <div class="meta-r">Cert.</div>
+        </div>
+        <div class="compact-row">
+          <div>
+            <div class="lead">Team Head — MEHAK Cultural Fest</div>
+            <div class="sub">Closed ₹2L sponsorship · Red Bull, Mountain Dew</div>
+          </div>
+          <div class="meta-r">2016</div>
+        </div>
+        <div class="compact-row">
+          <div>
+            <div class="lead">English Proficiency</div>
+            <div class="sub">British Council, New Delhi</div>
+          </div>
+          <div class="meta-r">Cert.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CTA / FOOTER -->
+<section class="cta" id="contact">
+  <div class="shell">
+    <div class="cta-eyebrow">Let's build something big</div>
+    <h2 class="cta-title reveal">
+      <span class="l1">Founder's Office.</span><br/>
+      <span class="l2">Content Leadership.</span><br/>
+      <span class="l3">Creator Strategy.</span>
+    </h2>
+
+    <div class="cta-grid">
+      <div class="meta-block">
+        <div class="k">Currently</div>
+        <div class="v">Lead Content Strategist · AEOS Labs · Bengaluru, Karnataka</div>
+      </div>
+      <a class="meta-link meta-block" href="mailto:akshitgupta5@gmail.com">
+        <div class="k">Email</div>
+        <div class="v">akshitgupta5@gmail.com</div>
+      </a>
+      <a class="meta-link meta-block" href="tel:+919560613414">
+        <div class="k">Phone</div>
+        <div class="v">+91 95606 13414</div>
+      </a>
+    </div>
+  </div>
+  <div class="colophon">
+    <span>© Akshit Gupta · 2026 · All rights reserved</span>
+    <span>Set in Geist &amp; JetBrains Mono · Built for the open web</span>
+  </div>
+</section>
+
+<script>
+  // ─── scroll progress
+  const progress = document.getElementById('progress');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    requestAnimationFrame(() => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      progress.style.width = ((h.scrollTop / max) * 100) + '%';
+      ticking = false;
+    });
+    ticking = true;
+  });
+
+  // ─── reveal-on-scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ─── stat counters
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  document.querySelectorAll('.stat .num[data-count]').forEach(el => {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const target = parseInt(el.dataset.count, 10);
+        const dur = 1200;
+        const start = performance.now();
+        const tick = (t) => {
+          const p = Math.min((t - start) / dur, 1);
+          const cur = Math.floor(target * easeOutCubic(p));
+          el.textContent = cur;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    obs.observe(el);
+  });
+
+  // ─── active section in topnav
+  const sections = [
+    document.getElementById('hero'),
+    document.getElementById('signals'),
+    document.getElementById('experience'),
+    document.getElementById('background'),
+    document.getElementById('contact')
+  ].filter(Boolean);
+  const navLinks = document.querySelectorAll('#nav a');
+  const navMap = new Map([...navLinks].map(a => [a.getAttribute('href').slice(1), a]));
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('is-active'));
+        const link = navMap.get(e.target.id);
+        if (link) link.classList.add('is-active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  sections.forEach(s => navIO.observe(s));
+</script>
+
+</body>
+</html>
